@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIY MBA — Self-Directed Business Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --bg2: #161616;
+    --bg3: #1e1e1e;
+    --border: #2a2a2a;
+    --gold: #c9a84c;
+    --gold-dim: #8a6f2f;
+    --cream: #f0e8d5;
+    --cream-dim: #9a9080;
+    --text: #d4ccc0;
+    --red: #c0392b;
+    --green: #27ae60;
+    --blue: #2980b9;
+    --phase1: #c9a84c;
+    --phase2: #7eb8c9;
+    --phase3: #a89cc8;
+    --phase4: #e07b54;
+    --phase5: #5cb88a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: 'MBA';
+    position: absolute;
+    right: -0.05em;
+    top: -0.15em;
+    font-family: 'Playfair Display', serif;
+    font-size: 18rem;
+    font-weight: 900;
+    color: #ffffff04;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    color: var(--cream-dim);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 500px;
+    margin-bottom: 2rem;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 3rem;
+    background: var(--border);
+  }
+
+  /* OVERALL PROGRESS */
+  .overall-progress {
+    margin-top: 2rem;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .progress-label span:first-child {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+  }
+
+  .progress-pct {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+
+  .progress-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+    border-radius: 2px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+    overflow-x: auto;
+  }
+
+  .tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    padding: 0.85rem 1.5rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .tab:hover { color: var(--cream); }
+  .tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* PHASE CARDS */
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .phase-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phase-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .phase-card[data-phase="1"]::before { background: var(--phase1); }
+  .phase-card[data-phase="2"]::before { background: var(--phase2); }
+  .phase-card[data-phase="3"]::before { background: var(--phase3); }
+
+  .phase-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .phase-card[data-phase="1"] .phase-number { color: var(--phase1); }
+  .phase-card[data-phase="2"] .phase-number { color: var(--phase2); }
+  .phase-card[data-phase="3"] .phase-number { color: var(--phase3); }
+
+  .phase-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+  }
+
+  .phase-meta {
+    font-size: 0.8rem;
+    color: var(--cream-dim);
+    margin-bottom: 1.25rem;
+  }
+
+  .phase-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--cream-dim);
+    margin-bottom: 0.4rem;
+  }
+
+  .phase-progress-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .phase-progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .phase-card[data-phase="1"] .phase-progress-fill { background: var(--phase1); }
+  .phase-card[data-phase="2"] .phase-progress-fill { background: var(--phase2); }
+  .phase-card[data-phase="3"] .phase-progress-fill { background: var(--phase3); }
+
+  /* CURRICULUM TABLE */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-sub {
+    font-size: 0.85rem;
+    color: var(--cream-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .phase-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .phase-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .phase-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  .phase-badge.p1 { background: #c9a84c22; color: var(--phase1); border: 1px solid #c9a84c44; }
+  .phase-badge.p2 { background: #7eb8c922; color: var(--phase2); border: 1px solid #7eb8c944; }
+  .phase-badge.p3 { background: #a89cc822; color: var(--phase3); border: 1px solid #a89cc844; }
+  .phase-badge.p4 { background: #e07b5422; color: var(--phase4); border: 1px solid #e07b5444; }
+  .phase-badge.p5 { background: #5cb88a22; color: var(--phase5); border: 1px solid #5cb88a44; }
+
+  .phase-card[data-phase="4"]::before { background: var(--phase4); }
+  .phase-card[data-phase="5"]::before { background: var(--phase5); }
+  .phase-card[data-phase="4"] .phase-number { color: var(--phase4); }
+  .phase-card[data-phase="5"] .phase-number { color: var(--phase5); }
+  .phase-card[data-phase="4"] .phase-progress-fill { background: var(--phase4); }
+  .phase-card[data-phase="5"] .phase-progress-fill { background: var(--phase5); }
+
+  .track-label {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 100px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+  .track-label.agency { background: #e07b5422; color: var(--phase4); border: 1px solid #e07b5444; }
+  .track-label.dev    { background: #5cb88a22; color: var(--phase5); border: 1px solid #5cb88a44; }
+
+  .phase-heading h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+  }
+
+  .course-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .course-item {
+    display: grid;
+    grid-template-columns: 2rem 1fr auto auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    background: var(--bg2);
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+
+  .course-item:first-child { border-radius: 2px 2px 0 0; }
+  .course-item:last-child { border-bottom: 1px solid var(--border); border-radius: 0 0 2px 2px; }
+  .course-item:only-child { border-radius: 2px; border-bottom: 1px solid var(--border); }
+  .course-item:hover { background: var(--bg3); }
+
+  .course-item.completed {
+    background: #1a1f1a;
+  }
+
+  .course-item.completed .course-name {
+    text-decoration: line-through;
+    color: var(--cream-dim);
+    opacity: 0.6;
+  }
+
+  /* Custom checkbox */
+  .course-check {
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .course-item.completed .course-check {
+    border-color: var(--green);
+    background: var(--green);
+  }
+
+  .course-item.completed .course-check::after {
+    content: '';
+    display: block;
+    width: 0.35rem;
+    height: 0.6rem;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(45deg) translateY(-1px);
+  }
+
+  .course-name {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .course-name strong {
+    display: block;
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .course-name small {
+    font-size: 0.75rem;
+    color: var(--cream-dim);
+  }
+
+  .course-source {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    color: var(--cream-dim);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .course-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold-dim);
+    text-decoration: none;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--gold-dim);
+    border-radius: 2px;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .course-link:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* CALENDAR / SCHEDULE VIEW */
+  .schedule-intro {
+    margin-bottom: 2rem;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .month-block {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .month-block:last-child { border-bottom: none; }
+
+  .month-label {
+    padding: 1rem 1rem 1rem 0;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+
+  .month-label .m-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    display: block;
+  }
+
+  .month-label .m-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    display: block;
+    margin-top: 0.15rem;
+  }
+
+  .month-content {
+    padding: 1rem 1rem 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .month-week {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .week-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--cream-dim);
+    white-space: nowrap;
+    padding-top: 0.1rem;
+    min-width: 3.5rem;
+  }
+
+  .week-tasks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .task-chip {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+    border: 1px solid;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    user-select: none;
+  }
+
+  .task-chip:hover { transform: translateY(-1px); }
+
+  .task-chip.phase-1 { background: #c9a84c11; border-color: #c9a84c44; color: var(--phase1); }
+  .task-chip.phase-2 { background: #7eb8c911; border-color: #7eb8c944; color: var(--phase2); }
+  .task-chip.phase-3 { background: #a89cc811; border-color: #a89cc844; color: var(--phase3); }
+
+  .task-chip.done {
+    opacity: 0.35;
+    text-decoration: line-through;
+  }
+
+  /* BOOKS TAB */
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .book-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .book-card:hover { background: var(--bg3); }
+
+  .book-card.read { border-color: #27ae6044; }
+
+  .book-card.read::after {
+    content: '✓ READ';
+    position: absolute;
+    top: 0.6rem;
+    right: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--green);
+  }
+
+  .book-spine {
+    width: 3px;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: var(--gold-dim);
+  }
+
+  .book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+    padding-left: 0.5rem;
+  }
+
+  .book-author {
+    font-size: 0.75rem;
+    color: var(--cream-dim);
+    padding-left: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .book-desc {
+    font-size: 0.78rem;
+    color: var(--cream-dim);
+    padding-left: 0.5rem;
+    line-height: 1.5;
+  }
+
+  /* RESET BUTTON */
+  .danger-zone {
+    margin-top: 4rem;
+    padding: 1.5rem;
+    border: 1px dashed #2a2a2a;
+    border-radius: 2px;
+  }
+
+  .danger-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #c0392b66;
+    margin-bottom: 0.75rem;
+  }
+
+  .btn-reset {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    background: none;
+    border: 1px solid #c0392b44;
+    color: #c0392b88;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-reset:hover { background: #c0392b11; color: var(--red); border-color: var(--red); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    header { padding: 2rem 1.25rem; }
+    main { padding: 1.5rem 1.25rem; }
+    header::after { display: none; }
+
+    .course-item {
+      grid-template-columns: 2rem 1fr;
+      grid-template-rows: auto auto;
+    }
+
+    .course-link {
+      grid-column: 2;
+      justify-self: start;
+    }
+
+    .course-source { display: none; }
+
+    .month-block { grid-template-columns: 60px 1fr; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .phase-card {
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .phase-card:nth-child(2) { animation-delay: 0.08s; }
+  .phase-card:nth-child(3) { animation-delay: 0.16s; }
+
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1.25rem;
+    border-radius: 2px;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <p class="eyebrow">Self-Directed Study</p>
+    <h1>The DIY MBA</h1>
+    <p class="subtitle">A 12–18 month curriculum built from free courses at MIT, Wharton, Harvard, and Yale. Track your progress below.</p>
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-value" id="stat-complete">0</span>
+        <span class="stat-label">Completed</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value" id="stat-total">21</span>
+        <span class="stat-label">Total Courses</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value" id="stat-phase">1</span>
+        <span class="stat-label">Current Phase</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value">18</span>
+        <span class="stat-label">Months Total</span>
+      </div>
+    </div>
+    <div class="overall-progress" style="margin-top: 1.5rem; max-width: 500px;">
+      <div class="progress-label">
+        <span>Overall Progress</span>
+        <span class="progress-pct" id="overall-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="overall-fill" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('dashboard')">Dashboard</button>
+    <button class="tab" onclick="showTab('curriculum')">Curriculum</button>
+    <button class="tab" onclick="showTab('schedule')">Schedule</button>
+    <button class="tab" onclick="showTab('books')">Reading List</button>
+  </div>
+
+  <!-- DASHBOARD TAB -->
+  <div class="tab-content active" id="tab-dashboard">
+    <div class="phase-grid">
+      <div class="phase-card" data-phase="1">
+        <p class="phase-number">Phase 01</p>
+        <h2 class="phase-title">Foundations</h2>
+        <p class="phase-meta">Months 1–3 · 5 courses</p>
+        <div class="phase-progress-label">
+          <span>Progress</span>
+          <span id="phase1-pct">0 / 5</span>
+        </div>
+        <div class="phase-progress-track">
+          <div class="phase-progress-fill" id="phase1-fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="phase-card" data-phase="2">
+        <p class="phase-number">Phase 02</p>
+        <h2 class="phase-title">Core MBA</h2>
+        <p class="phase-meta">Months 4–10 · 8 courses</p>
+        <div class="phase-progress-label">
+          <span>Progress</span>
+          <span id="phase2-pct">0 / 8</span>
+        </div>
+        <div class="phase-progress-track">
+          <div class="phase-progress-fill" id="phase2-fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="phase-card" data-phase="3">
+        <p class="phase-number">Phase 03</p>
+        <h2 class="phase-title">Advanced & Electives</h2>
+        <p class="phase-meta">Months 11–18 · 8 courses</p>
+        <div class="phase-progress-label">
+          <span>Progress</span>
+          <span id="phase3-pct">0 / 8</span>
+        </div>
+        <div class="phase-progress-track">
+          <div class="phase-progress-fill" id="phase3-fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="phase-card" data-phase="4">
+        <p class="phase-number">Track A — Marketing Agency</p>
+        <h2 class="phase-title">Agency Track</h2>
+        <p class="phase-meta">Parallel · 4 courses + certifications</p>
+        <div class="phase-progress-label">
+          <span>Progress</span>
+          <span id="phase4-pct">0 / 4</span>
+        </div>
+        <div class="phase-progress-track">
+          <div class="phase-progress-fill" id="phase4-fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="phase-card" data-phase="5">
+        <p class="phase-number">Track B — Dev Business</p>
+        <h2 class="phase-title">Dev Business Track</h2>
+        <p class="phase-meta">Parallel · 3 courses + resources</p>
+        <div class="phase-progress-label">
+          <span>Progress</span>
+          <span id="phase5-pct">0 / 3</span>
+        </div>
+        <div class="phase-progress-track">
+          <div class="phase-progress-fill" id="phase5-fill" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURRICULUM TAB -->
+  <div class="tab-content" id="tab-curriculum">
+    <p class="section-sub">Click any course to mark it complete. Links open free course pages.</p>
+
+    <div class="phase-section">
+      <div class="phase-heading">
+        <span class="phase-badge p1">Phase 1</span>
+        <h3>Foundations — Months 1–3</h3>
+      </div>
+      <div class="course-list" id="phase1-list"></div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-heading">
+        <span class="phase-badge p2">Phase 2</span>
+        <h3>Core MBA — Months 4–10</h3>
+      </div>
+      <div class="course-list" id="phase2-list"></div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-heading">
+        <span class="phase-badge p3">Phase 3</span>
+        <h3>Advanced &amp; Electives — Months 11–18</h3>
+      </div>
+      <div class="course-list" id="phase3-list"></div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-heading">
+        <span class="phase-badge p4">Track A</span>
+        <h3>Marketing Agency <span class="track-label agency">Agency</span></h3>
+      </div>
+      <p style="font-size:0.8rem; color:var(--cream-dim); margin-bottom:1rem;">Run parallel to Phase 2–3. Focus on these if your goal is running a marketing agency.</p>
+      <div class="course-list" id="phase4-list"></div>
+    </div>
+
+    <div class="phase-section">
+      <div class="phase-heading">
+        <span class="phase-badge p5">Track B</span>
+        <h3>Dev Business <span class="track-label dev">Dev</span></h3>
+      </div>
+      <p style="font-size:0.8rem; color:var(--cream-dim); margin-bottom:1rem;">Run parallel to Phase 2–3. Focus on these if your goal is a software development business.</p>
+      <div class="course-list" id="phase5-list"></div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE TAB -->
+  <div class="tab-content" id="tab-schedule">
+    <div class="schedule-intro">
+      <p class="section-sub">A suggested month-by-month pacing. Click chips to mark weeks done.</p>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+
+  <!-- BOOKS TAB -->
+  <div class="tab-content" id="tab-books">
+    <p class="section-sub" style="margin-bottom: 1.5rem;">Click a book to mark it as read. All available free via your library's Libby app or Open Library.</p>
+    <div class="books-grid" id="books-grid"></div>
+  </div>
+
+  <div class="danger-zone">
+    <p class="danger-title">⚠ Reset All Progress</p>
+    <button class="btn-reset" onclick="resetProgress()">Clear All Data</button>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+
+const COURSES = [
+  // Phase 1
+  { id: 'c1', phase: 1, name: 'Intro to Financial & Managerial Accounting', sub: 'The language of business', source: 'MIT OCW', url: 'https://ocw.mit.edu/courses/15-501-introduction-to-financial-and-managerial-accounting-spring-2004/' },
+  { id: 'c2', phase: 1, name: 'Principles of Microeconomics', sub: 'Supply, demand, markets', source: 'MIT OCW', url: 'https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/' },
+  { id: 'c3', phase: 1, name: 'Statistics for Applications', sub: 'Probability & data foundations', source: 'MIT OCW', url: 'https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/' },
+  { id: 'c4', phase: 1, name: 'Business Fundamentals: Effective Communication', sub: 'Written & verbal communication', source: 'FutureLearn', url: 'https://www.futurelearn.com/courses/business-fundamentals-effective-communication' },
+  { id: 'c5', phase: 1, name: 'Introduction to Computer Science and Programming', sub: 'Data thinking for non-engineers', source: 'MIT OCW', url: 'https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/' },
+  // Phase 2
+  { id: 'c6', phase: 2, name: 'Introduction to Marketing', sub: 'Wharton Business Foundations', source: 'Coursera (audit)', url: 'https://www.coursera.org/learn/wharton-marketing' },
+  { id: 'c7', phase: 2, name: 'Introduction to Corporate Finance', sub: 'Wharton Business Foundations', source: 'Coursera (audit)', url: 'https://www.coursera.org/learn/wharton-finance' },
+  { id: 'c8', phase: 2, name: 'Introduction to Operations Management', sub: 'Wharton Business Foundations', source: 'Coursera (audit)', url: 'https://www.coursera.org/learn/wharton-operations' },
+  { id: 'c9', phase: 2, name: 'Managing the Modern Organization', sub: 'Organizational behavior & leadership', source: 'MIT OCW', url: 'https://ocw.mit.edu/courses/15-311-organizational-processes-fall-2003/' },
+  { id: 'c10', phase: 2, name: 'Financial Markets', sub: 'Nobel laureate Robert Shiller', source: 'Coursera (audit)', url: 'https://www.coursera.org/learn/financial-markets-global' },
+  { id: 'c11', phase: 2, name: 'Strategic Management (15.902)', sub: 'Competitive positioning & strategy', source: 'MIT OCW', url: 'https://ocw.mit.edu/courses/15-902-strategic-management-i-fall-2006/' },
+  { id: 'c12', phase: 2, name: 'Macroeconomics', sub: 'GDP, inflation, monetary policy', source: 'MIT OCW', url: 'https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/' },
+  { id: 'c13', phase: 2, name: 'People Management', sub: 'Hiring, motivation, performance', source: 'Coursera (audit)', url: 'https://www.coursera.org/learn/managing-human-capital' },
+  // Phase 3
+  { id: 'c14', phase: 3, name: 'Technology Entrepreneurship: Lab to Market', sub: 'Harvard — Moving ideas to startups', source: 'edX (audit)', url: 'https://www.edx.org/course/entrepreneurship-101-who-is-your-customer' },
+  { id: 'c15', phase: 3, name: 'How to Develop Breakthrough Products', sub: 'Systematic innovation methods', source: 'MIT OCW', url: 'https://ocw.mit.edu/courses/15-356-how-to-develop-breakthrough-products-and-services-spring-2004/' },
+  { id: 'c16', phase: 3, name: 'Negotiation Mastery', sub: 'Harvard Business School Online', source: 'HBS Online', url: 'https://online.hbs.edu/courses/negotiation-mastery/' },
+  { id: 'c17', phase: 3, name: 'Digital Marketing Analytics', sub: 'Data-driven marketing', source: 'Coursera (audit)', url: 'https://www.coursera.org/learn/digital-analytics' },
+  { id: 'c18', phase: 3, name: 'Creating Change through Social Entrepreneurship', sub: 'Yale — Purpose-driven business', source: 'Coursera (audit)', url: 'https://www.coursera.org/learn/social-entrepreneurship-cbs' },
+  { id: 'c19', phase: 3, name: 'Business Analytics', sub: 'Turning data into decisions', source: 'Coursera (audit)', url: 'https://www.coursera.org/specializations/business-analytics' },
+  { id: 'c20', phase: 3, name: 'Technology Strategy', sub: 'MIT — Strategy in tech-driven markets', source: 'MIT OCW', url: 'https://ocw.mit.edu/courses/15-912-technology-strategy-spring-2008/' },
+  { id: 'c21', phase: 3, name: 'Leadership for 21st Century Complexity', sub: 'Adaptive leadership in uncertain times', source: 'edX (audit)', url: 'https://www.edx.org/course/exercising-leadership-foundational-principles' },
+  // Track A — Marketing Agency
+  { id: 'c22', phase: 4, name: 'Google Analytics 4 Certification', sub: 'Industry-standard. Clients expect this.', source: 'Google Skillshop', url: 'https://skillshop.exceedlms.com/student/catalog/list?category_ids=6431-google-analytics' },
+  { id: 'c23', phase: 4, name: 'Meta Blueprint: Digital Advertising', sub: 'Paid social — a core agency revenue stream', source: 'Meta Blueprint', url: 'https://www.facebook.com/business/learn' },
+  { id: 'c24', phase: 4, name: 'HubSpot Inbound Marketing Certification', sub: 'Industry-standard methodology. Carries real weight with clients.', source: 'HubSpot Academy', url: 'https://academy.hubspot.com/courses/inbound-marketing' },
+  { id: 'c25', phase: 4, name: 'Google Ads Search Certification', sub: 'PPC fundamentals — billable skill #1 for agencies', source: 'Google Skillshop', url: 'https://skillshop.exceedlms.com/student/catalog/list?category_ids=53-google-ads-search' },
+  // Track B — Dev Business
+  { id: 'c26', phase: 5, name: 'Double Your Freelancing (Email Course)', sub: 'Built specifically for developers going independent', source: 'doubleyourfreelancing.com', url: 'https://doubleyourfreelancing.com/free-email-course/' },
+  { id: 'c27', phase: 5, name: 'YC Startup School', sub: 'Best free resource for building a SaaS product', source: 'Y Combinator', url: 'https://www.startupschool.org/' },
+  { id: 'c28', phase: 5, name: 'Sales for Founders', sub: 'How to close your first 10 clients without a sales team', source: 'Coursera (audit)', url: 'https://www.coursera.org/learn/sales-strategies' },
+];
+
+const BOOKS = [
+  { id: 'b1', title: 'The Lean Startup', author: 'Eric Ries', desc: 'Build-measure-learn loops for any business. The definitive guide to validated learning.' },
+  { id: 'b2', title: 'Good to Great', author: 'Jim Collins', desc: 'What separates companies that make the leap from good to great — and sustain it.' },
+  { id: 'b3', title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', desc: 'The psychology of decision-making. Essential for strategy and marketing.' },
+  { id: 'b4', title: 'The Innovator\'s Dilemma', author: 'Clayton Christensen', desc: 'Why great companies fail — and how to avoid it. Core disruption theory.' },
+  { id: 'b5', title: 'Zero to One', author: 'Peter Thiel', desc: 'Notes on building monopoly businesses. Contrarian thinking at its sharpest.' },
+  { id: 'b6', title: 'Influence', author: 'Robert Cialdini', desc: 'The six principles of persuasion. Essential reading for marketing and sales.' },
+  { id: 'b7', title: 'The Hard Thing About Hard Things', author: 'Ben Horowitz', desc: 'Raw, practical advice on running a company when there are no easy answers.' },
+  { id: 'b8', title: 'Competitive Strategy', author: 'Michael Porter', desc: 'The foundational framework for industry analysis and competitive positioning.' },
+  { id: 'b9', title: 'Built to Sell', author: 'John Warrillow', desc: 'How to turn a service business into something scalable and sellable. Essential for agency owners.', track: 'agency' },
+  { id: 'b10', title: '$100M Offers', author: 'Alex Hormozi', desc: 'How to package services so clients stop haggling. Transforms how you price and position your work.', track: 'dev' },
+];
+
+// Schedule data: [month number, week label, [task text], phase]
+const SCHEDULE = [
+  { month: 1, name: 'Month 1', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'Accounting: Intro + Balance Sheet', phase: 1 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Accounting: Income & Cash Flow', phase: 1 }] },
+  ]},
+  { month: 2, name: 'Month 2', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'Microeconomics: Supply & Demand', phase: 1 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Microeconomics: Markets & Firms', phase: 1 }] },
+  ]},
+  { month: 3, name: 'Month 3', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'Statistics: Probability & Distributions', phase: 1 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Statistics: Regression & Inference', phase: 1 }, { text: 'Communication Fundamentals', phase: 1 }] },
+  ]},
+  { month: 4, name: 'Month 4', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'Wharton Marketing: Customer Value', phase: 2 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Wharton Marketing: Branding & Research', phase: 2 }] },
+  ]},
+  { month: 5, name: 'Month 5', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'Corporate Finance: NPV & Valuation', phase: 2 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Corporate Finance: Risk & Capital', phase: 2 }] },
+  ]},
+  { month: 6, name: 'Month 6', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'Operations Management: Processes', phase: 2 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Operations Management: Supply Chain', phase: 2 }] },
+  ]},
+  { month: 7, name: 'Month 7', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'Organizational Behavior: Teams', phase: 2 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Financial Markets: Shiller', phase: 2 }] },
+  ]},
+  { month: 8, name: 'Month 8', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'Strategic Management: Positioning', phase: 2 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Strategic Management: Competitive Adv.', phase: 2 }] },
+  ]},
+  { month: 9, name: 'Month 9', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'Macroeconomics: GDP & Inflation', phase: 2 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Macroeconomics: Monetary Policy', phase: 2 }] },
+  ]},
+  { month: 10, name: 'Month 10', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'People Management: Hiring & Motivation', phase: 2 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Review + Reading: Good to Great', phase: 2 }] },
+  ]},
+  { month: 11, name: 'Month 11', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'Entrepreneurship: Lab to Market', phase: 3 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Entrepreneurship: Validation + GTM', phase: 3 }] },
+  ]},
+  { month: 12, name: 'Month 12', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'Breakthrough Products: Methods', phase: 3 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Negotiation Mastery', phase: 3 }] },
+  ]},
+  { month: 13, name: 'Month 13', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'Digital Marketing Analytics', phase: 3 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Digital Marketing: Attribution & Funnels', phase: 3 }] },
+  ]},
+  { month: 14, name: 'Month 14', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'Social Entrepreneurship: Yale', phase: 3 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Business Analytics: Dashboards & KPIs', phase: 3 }] },
+  ]},
+  { month: 15, name: 'Month 15', weeks: [
+    { label: 'Wk 1–2', tasks: [{ text: 'Technology Strategy: MIT', phase: 3 }] },
+    { label: 'Wk 3–4', tasks: [{ text: 'Technology Strategy: Platform & Moat', phase: 3 }] },
+  ]},
+  { month: 16, name: 'Month 16', weeks: [
+    { label: 'Wk 1–4', tasks: [{ text: 'Leadership for 21st Century Complexity', phase: 3 }] },
+  ]},
+  { month: 17, name: 'Month 17', weeks: [
+    { label: 'Wk 1–4', tasks: [{ text: 'Capstone: Build a business plan for your own product/service', phase: 3 }] },
+  ]},
+  { month: 18, name: 'Month 18', weeks: [
+    { label: 'Wk 1–4', tasks: [{ text: '🎓 Review, reflect, and apply everything', phase: 3 }] },
+  ]},
+  { month: 19, name: 'Month 19', weeks: [
+    { label: 'Agency', tasks: [{ text: 'GA4 Certification', phase: 4 }, { text: 'HubSpot Inbound Cert', phase: 4 }] },
+    { label: 'Dev', tasks: [{ text: 'Double Your Freelancing Course', phase: 5 }] },
+  ]},
+  { month: 20, name: 'Month 20', weeks: [
+    { label: 'Agency', tasks: [{ text: 'Meta Blueprint: Ad Fundamentals', phase: 4 }] },
+    { label: 'Dev', tasks: [{ text: 'YC Startup School', phase: 5 }] },
+  ]},
+  { month: 21, name: 'Month 21', weeks: [
+    { label: 'Agency', tasks: [{ text: 'Google Ads Search Certification', phase: 4 }] },
+    { label: 'Dev', tasks: [{ text: 'Sales for Founders', phase: 5 }] },
+  ]},
+  { month: 22, name: 'Month 22', weeks: [
+    { label: 'Wk 1–4', tasks: [{ text: '🚀 Build & launch your first client offering', phase: 4 }, { text: '🚀 Land your first client or ship v1', phase: 5 }] },
+  ]},
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+
+const STATE_KEY = 'diy_mba_state';
+
+function loadState() {
+  try {
+    return JSON.parse(localStorage.getItem(STATE_KEY)) || { courses: {}, books: {}, weeks: {} };
+  } catch { return { courses: {}, books: {}, weeks: {} }; }
+}
+
+function saveState(state) {
+  localStorage.setItem(STATE_KEY, JSON.stringify(state));
+}
+
+let state = loadState();
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+
+function renderCurriculum() {
+  [1, 2, 3, 4, 5].forEach(phase => {
+    const list = document.getElementById(`phase${phase}-list`);
+    if (!list) return;
+    list.innerHTML = '';
+    COURSES.filter(c => c.phase === phase).forEach(course => {
+      const done = !!state.courses[course.id];
+      const el = document.createElement('div');
+      el.className = `course-item${done ? ' completed' : ''}`;
+      el.dataset.id = course.id;
+      el.innerHTML = `
+        <div class="course-check"></div>
+        <div class="course-name">
+          <strong>${course.name}</strong>
+          <small>${course.sub}</small>
+        </div>
+        <span class="course-source">${course.source}</span>
+        <a class="course-link" href="${course.url}" target="_blank" onclick="event.stopPropagation()">Open ↗</a>
+      `;
+      el.addEventListener('click', () => toggleCourse(course.id));
+      list.appendChild(el);
+    });
+  });
+}
+
+function renderTimeline() {
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = '';
+  SCHEDULE.forEach(month => {
+    const block = document.createElement('div');
+    block.className = 'month-block';
+    const weeksHtml = month.weeks.map(week => {
+      const chipsHtml = week.tasks.map(task => {
+        const wid = `${month.month}_${week.label}_${task.text}`.replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_]/g, '');
+        const done = !!state.weeks[wid];
+        return `<span class="task-chip phase-${task.phase}${done ? ' done' : ''}" data-wid="${wid}">${task.text}</span>`;
+      }).join('');
+      return `<div class="month-week"><span class="week-label">${week.label}</span><div class="week-tasks">${chipsHtml}</div></div>`;
+    }).join('');
+
+    block.innerHTML = `
+      <div class="month-label">
+        <span class="m-num">${String(month.month).padStart(2, '0')}</span>
+        <span class="m-name">${month.name}</span>
+      </div>
+      <div class="month-content">${weeksHtml}</div>
+    `;
+    tl.appendChild(block);
+  });
+
+  // Bind week chip clicks
+  tl.querySelectorAll('.task-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const wid = chip.dataset.wid;
+      state.weeks[wid] = !state.weeks[wid];
+      saveState(state);
+      chip.classList.toggle('done', !!state.weeks[wid]);
+      showToast(state.weeks[wid] ? '✓ Week marked done' : 'Week unchecked');
+    });
+  });
+}
+
+function renderBooks() {
+  const grid = document.getElementById('books-grid');
+  grid.innerHTML = '';
+  BOOKS.forEach(book => {
+    const read = !!state.books[book.id];
+    const el = document.createElement('div');
+    el.className = `book-card${read ? ' read' : ''}`;
+    const trackBadge = book.track ? `<span class="track-label ${book.track}" style="margin-left:0;margin-bottom:0.5rem;display:inline-block">${book.track === 'agency' ? '🏢 Agency' : '💻 Dev Biz'}</span><br>` : '';
+    el.innerHTML = `<div class="book-spine"></div><div class="book-title">${book.title}</div><div class="book-author">${book.author}</div><div class="book-desc">${trackBadge}${book.desc}</div>`;
+    el.addEventListener('click', () => {
+      state.books[book.id] = !state.books[book.id];
+      saveState(state);
+      el.classList.toggle('read', !!state.books[book.id]);
+      showToast(state.books[book.id] ? `✓ Marked as read` : 'Unmarked');
+    });
+    grid.appendChild(el);
+  });
+}
+
+function updateStats() {
+  const done = COURSES.filter(c => !!state.courses[c.id]).length;
+  const total = COURSES.length;
+  const pct = Math.round((done / total) * 100);
+
+  document.getElementById('stat-complete').textContent = done;
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('overall-pct').textContent = `${pct}%`;
+  document.getElementById('overall-fill').style.width = `${pct}%`;
+
+  [1, 2, 3, 4, 5].forEach(phase => {
+    const phaseCourses = COURSES.filter(c => c.phase === phase);
+    const phaseDone = phaseCourses.filter(c => !!state.courses[c.id]).length;
+    const phaseTotal = phaseCourses.length;
+    const phasePct = phaseTotal ? Math.round((phaseDone / phaseTotal) * 100) : 0;
+    const pctEl = document.getElementById(`phase${phase}-pct`);
+    const fillEl = document.getElementById(`phase${phase}-fill`);
+    if (pctEl) pctEl.textContent = `${phaseDone} / ${phaseTotal}`;
+    if (fillEl) fillEl.style.width = `${phasePct}%`;
+  });
+
+  // Current phase
+  const p1Done = COURSES.filter(c => c.phase === 1 && state.courses[c.id]).length;
+  const p2Done = COURSES.filter(c => c.phase === 2 && state.courses[c.id]).length;
+  const p1Total = COURSES.filter(c => c.phase === 1).length;
+  const p2Total = COURSES.filter(c => c.phase === 2).length;
+  let currentPhase = 1;
+  if (p1Done === p1Total) currentPhase = 2;
+  if (p1Done === p1Total && p2Done === p2Total) currentPhase = 3;
+  document.getElementById('stat-phase').textContent = currentPhase;
+}
+
+// ─── INTERACTIONS ─────────────────────────────────────────────────────────────
+
+function toggleCourse(id) {
+  state.courses[id] = !state.courses[id];
+  saveState(state);
+  // Update the item in DOM
+  const el = document.querySelector(`.course-item[data-id="${id}"]`);
+  if (el) el.classList.toggle('completed', !!state.courses[id]);
+  updateStats();
+  const course = COURSES.find(c => c.id === id);
+  showToast(state.courses[id] ? `✓ "${course.name}" completed!` : `Unchecked "${course.name}"`);
+}
+
+function showTab(name) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(`tab-${name}`).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function resetProgress() {
+  if (confirm('Reset all progress? This cannot be undone.')) {
+    state = { courses: {}, books: {}, weeks: {} };
+    saveState(state);
+    init();
+    showToast('Progress reset.');
+  }
+}
+
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+
+function init() {
+  renderCurriculum();
+  renderTimeline();
+  renderBooks();
+  updateStats();
+}
+
+init();
+</script>
+</body>
+</html>
